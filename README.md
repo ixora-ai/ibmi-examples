@@ -33,11 +33,33 @@ The other folders show larger setups:
 
 `employee-directory`, `salary-analyst` and `ibmi-employees` need the `SAMPLE` schema. Create it on the IBM i with `CALL QSYS.CREATE_SQL_SAMPLE('SAMPLE')`.
 
+## Set up Ixora
+
+Skip this section if you already have an Ixora instance and the `ixora` CLI signed in to it.
+
+Paste this prompt into a coding agent. It installs the CLI and starts an instance on your machine with Docker or Podman.
+
+```text
+Set up Ixora on this machine. Download
+https://github.com/ixora-ai/ixora/releases/latest/download/setup.md
+with curl, read the whole file, and follow it exactly.
+```
+
+Then configure a model provider, such as Anthropic:
+
+```bash
+ixora models providers add anthropic
+```
+
+The [models guide](https://ixora-docs.mintlify.app/guides/setup/models) lists the other providers.
+
+To install Ixora by hand, follow the [installation guide](https://ixora-docs.mintlify.app/home/installation). To run it somewhere other than your own machine, see [Deploy Ixora](https://ixora-docs.mintlify.app/guides/deploy/overview).
+
 ## Before you begin
 
 You need:
 
-- A running Ixora instance, the `ixora` CLI signed in to it, and a model provider. The [Quickstart](https://ixora-docs.mintlify.app/home/quickstart) sets these up.
+- An Ixora instance, set up as described above.
 - An IBM i that runs [Mapepire](https://mapepire-ibmi.github.io/), the database server that Ixora connects through. It listens on port `8076` by default, and the instance must be able to reach it.
 - A user profile for the agents to sign on as. Choose a profile with low authority, because the agent can do whatever the profile can.
 
