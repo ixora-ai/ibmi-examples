@@ -1,6 +1,6 @@
 # IBM i examples for Ixora
 
-This repository holds example agents and a team for IBM i, for [Ixora](https://github.com/ixora-ai/ixora), an agent runtime for databases that started on IBM i. Each folder is one complete manifest: an `agent.yaml` or a `team.yaml`, and the files it names, such as `instructions.md` and tool files. You apply a folder to an Ixora instance with the `ixora` CLI, and the agent then works on your IBM i through SQL, under the authority of the user profile its connection signs on as.
+This repository holds example agents and a team for IBM i, for [Ixora](https://github.com/ixora-ai/ixora), an agent runtime for databases that started on IBM i. Each folder is one complete manifest: an `agent.md` or a `team.md`, whose YAML front matter holds the settings, database sources and SQL tools, and whose body is the instructions. You apply a folder to an Ixora instance with the `ixora` CLI, and the agent then works on your IBM i through SQL, under the authority of the user profile its connection signs on as.
 
 The manifests use the `ixora/v3` format, which is not in a released version of Ixora yet.
 
@@ -19,7 +19,7 @@ The ten agents in this table each do one task. Each has one source, `system`, of
 | [db-performance](db-performance) | Which queries are heavy, and what guardrails are set? | `db_performance`, `db_application` toolsets |
 | [storage-watcher](storage-watcher) | Is any ASP, disk, or job over its storage threshold? | `storage_management` toolset |
 | [employee-directory](employee-directory) | Who is this employee, and what are they working on? | `employee_information`, `project_management` toolsets |
-| [salary-analyst](salary-analyst) | How is each role paid, and who is paid out of line? | SQL tools in `tools/salary.yaml` |
+| [salary-analyst](salary-analyst) | How is each role paid, and who is paid out of line? | Three SQL tools of its own |
 | [cve-advisor](cve-advisor) | Which IBM i security bulletins is this system missing fixes for? | `ptf_management` toolset, built-in `web` toolkit |
 | [ops-log](ops-log) | What was logged recently? Add an entry. | A read tool, and a write tool that calls a stored procedure and pauses for approval. Run `setup.sql` on the IBM i first. |
 
@@ -88,11 +88,11 @@ ixora agents apply daily-health --connection system=acmedev
 ixora agents run daily-health 'Is the system healthy right now?'
 ```
 
-`agents diff` shows what an apply would change and writes nothing. `agents apply` stores the agent as a new version, and the agent can run at once. The same commands work for every agent in this repository. To try an example under another id, change `id:` in its `agent.yaml` before you apply it.
+`agents diff` shows what an apply would change and writes nothing. `agents apply` stores the agent as a new version, and the agent can run at once. The same commands work for every agent in this repository. To try an example under another id, change `id:` in its `agent.md` before you apply it.
 
 ### ibmi-employees
 
-This agent's source is inline. Set `host` and `user` in its `agent.yaml` to your system and a user profile that can read `SAMPLE`, then apply it with the password in the variable the manifest names. On the first apply the CLI asks you to trust the server's certificate; `--trust hr=sha256:…` pins it without the prompt.
+This agent's source is inline. Set `host` and `user` in its `agent.md` to your system and a user profile that can read `SAMPLE`, then apply it with the password in the variable the manifest names. On the first apply the CLI asks you to trust the server's certificate; `--trust hr=sha256:…` pins it without the prompt.
 
 ```bash
 export IBMI_PASSWORD='…'
@@ -114,7 +114,7 @@ ixora agents run ibmi-postgres-health 'How healthy are the IBM i and the Postgre
 
 - [Run the IBM i examples](https://ixora-docs.mintlify.app/examples/ibmi-setup) walks through these steps with troubleshooting.
 - [Connect an agent to a database](https://ixora-docs.mintlify.app/guides/build/connect-database) covers IBM i access levels and the `requires` authority check.
-- [The agent manifest](https://ixora-docs.mintlify.app/guides/manifests/agent) explains each section of `agent.yaml`.
+- [The agent manifest](https://ixora-docs.mintlify.app/guides/manifests/agent) explains each section of `agent.md`.
 
 ## License
 

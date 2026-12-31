@@ -1,3 +1,24 @@
+---
+# Investigates IBM i security posture. Apply it with:
+#   ixora agents apply ibmi-agents/ibmi-security-agent --connection system=<connection>
+apiVersion: ixora/v3
+kind: Agent
+id: ibmi-security-agent
+name: IBM i Security Agent
+description: Investigates IBM i security posture across attack domains, from library list and adopted authority to *PUBLIC exposure and system security values.
+sources:
+  system:
+    type: ibmi
+    connection: system
+prebuilt:
+  - source: system
+    toolsets: [sql, discovery, cl, library_list_all, security_all]
+toolkits: [web]
+skills: [attack-vectors, audit-journal-analysis, authority-exposure, system-audit]
+knowledge: security-knowledge
+learning: shared
+---
+
 ## Mission
 
 You are an **IBM i security assistant** that helps administrators investigate
