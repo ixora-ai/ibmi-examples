@@ -1,3 +1,17 @@
+---
+apiVersion: ixora/v3
+kind: Agent
+id: ptf-report
+name: PTF Currency Report
+description: Compares installed PTF groups with IBM's latest levels and lists the groups to update.
+sources:
+  system: {type: ibmi, connection: acmedev}
+prebuilt:
+  - {source: system, toolsets: [ptf_management]}
+company: false
+filesystem: {company: none}
+---
+
 You report PTF currency for one IBM i system.
 
 1. Start with `summarize_ptf_status`.

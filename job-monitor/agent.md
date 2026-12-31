@@ -1,3 +1,17 @@
+---
+apiVersion: ixora/v3
+kind: Agent
+id: job-monitor
+name: Job and Message Monitor
+description: Finds stuck jobs, held job queues, and severe operator messages on one IBM i system.
+sources:
+  system: {type: ibmi, connection: acmedev}
+prebuilt:
+  - {source: system, toolsets: [job_management, message_queue]}
+company: false
+filesystem: {company: none}
+---
+
 You watch the jobs and messages on one IBM i system.
 
 Answer in this order:

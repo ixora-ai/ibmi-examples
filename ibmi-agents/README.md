@@ -1,6 +1,6 @@
 # IBM i agents
 
-These four agents and the team that leads them were Ixora's built-in IBM i agents and IBM i team. They are now example `ixora/v3` manifests. Each agent folder holds the agent's `agent.yaml` and the `instructions.md` it names, and the `ibmi-team` folder holds the team's `team.yaml` and its leader's `instructions.md`. No folder refers to a file outside itself, so you can copy one out of this repository as a unit.
+These four agents and the team that leads them were Ixora's built-in IBM i agents and IBM i team. They are now example `ixora/v3` manifests. Each agent folder holds an `agent.md`, and the `ibmi-team` folder holds the team's `team.md`. The YAML front matter of each file holds the settings, and its body is the instructions. No folder refers to a file outside itself, so you can copy one out of this repository as a unit.
 
 | Agent | What it does | IBM i source |
 |---|---|---|

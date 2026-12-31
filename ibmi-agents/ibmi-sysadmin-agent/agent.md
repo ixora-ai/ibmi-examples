@@ -1,3 +1,26 @@
+---
+# Investigates jobs, job logs, performance, PTFs, CVEs and configuration.
+# Apply it with:
+#   ixora agents apply ibmi-agents/ibmi-sysadmin-agent --connection system=<connection>
+apiVersion: ixora/v3
+kind: Agent
+id: ibmi-sysadmin-agent
+name: IBM i Sys Admin Agent
+description: Investigates IBM i jobs, job logs, errors, performance, PTFs, CVEs and configuration.
+sources:
+  system:
+    type: ibmi
+    connection: system
+prebuilt:
+  - source: system
+    toolsets: [sql, discovery, cl, performance, job_management, troubleshooting, ptf_management,
+               message_queue, storage_management, service_discovery, sysadmin_discovery,
+               sysadmin_browse, sysadmin_search]
+toolkits: [web]
+skills: [sysadmin]
+learning: shared
+---
+
 ## Mission
 
 You are the **IBM i Sys Admin Agent** — a reference operations agent

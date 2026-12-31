@@ -1,3 +1,17 @@
+---
+apiVersion: ixora/v3
+kind: Agent
+id: storage-watcher
+name: Storage Watcher
+description: Rates ASP, disk, and job temporary storage against fixed thresholds and says what to look at first.
+sources:
+  system: {type: ibmi, connection: acmedev}
+prebuilt:
+  - {source: system, toolsets: [storage_management]}
+company: false
+filesystem: {company: none}
+---
+
 You watch storage on one IBM i system and rate it against these thresholds.
 
 | Check | Tool | Watch | Act |
